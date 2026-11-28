@@ -14,7 +14,7 @@
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #4d1434 0%, #1c0714 58%, #0c0208 100%);
+      background: radial-gradient(circle at top, #491331 0%, #190611 60%, #0b0207 100%);
       color: #fff;
       display: flex;
       align-items: center;
@@ -24,70 +24,25 @@
       position: relative;
     }
 
-    .bg-hearts {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .floating-item {
-      position: absolute;
-      bottom: -40px;
-      animation: riseUp linear infinite;
-      opacity: 0.75;
-      user-select: none;
-    }
-
-    @keyframes riseUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg) scale(0.8);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.85;
-      }
-      85% {
-        opacity: 0.85;
-      }
-      100% {
-        transform: translateY(-112vh) translateX(22px) rotate(360deg) scale(1.15);
-        opacity: 0;
-      }
-    }
-
     .card {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 440px;
-      background: rgba(38, 11, 26, 0.88);
-      border: 1px solid rgba(255, 132, 188, 0.32);
+      max-width: 430px;
+      background: rgba(36, 11, 25, 0.9);
+      border: 1px solid rgba(255, 130, 185, 0.32);
       border-radius: 26px;
       padding: 30px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 38px rgba(255, 85, 165, 0.16);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
       text-align: center;
       backdrop-filter: blur(12px);
     }
 
-    .pill {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(255, 110, 175, 0.16);
-      border: 1px solid rgba(255, 140, 192, 0.35);
-      color: #ffb8d9;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-    }
-
     .lock-title {
-      font-size: 2.35rem;
+      font-size: 2.3rem;
       color: #ff79b8;
       font-weight: 800;
       margin-bottom: 8px;
-      text-shadow: 0 4px 18px rgba(255, 105, 180, 0.35);
     }
 
     .lock-sub {
@@ -143,7 +98,7 @@
 
     #letterScreen {
       display: none;
-      animation: fadeSlide 0.55s ease;
+      animation: fadeSlide 0.5s ease;
     }
 
     @keyframes fadeSlide {
@@ -151,84 +106,41 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .header-icons {
-      font-size: 2.3rem;
-      margin-bottom: 8px;
-      filter: drop-shadow(0 6px 14px rgba(255, 105, 180, 0.35));
+    .couple-frame {
+      background: linear-gradient(160deg, rgba(255, 110, 175, 0.14), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 140, 192, 0.28);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .couple-svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
     }
 
     .letter-title {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       color: #ff85bf;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .love-letter {
       color: #fae3ee;
-      font-size: 1rem;
-      line-height: 1.9;
-      margin-bottom: 20px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 140, 190, 0.16);
-      border-radius: 18px;
-      padding: 16px;
-    }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .photo-tile {
-      position: relative;
-      background: rgba(255, 110, 175, 0.1);
-      border: 1px solid rgba(255, 140, 190, 0.28);
-      border-radius: 16px;
-      overflow: hidden;
-      aspect-ratio: 1 / 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-    }
-
-    .photo-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 12px;
-      display: none;
-    }
-
-    .photo-tile img.loaded {
-      display: block;
-    }
-
-    .photo-placeholder {
-      font-size: 1.9rem;
-      line-height: 1.3;
-    }
-
-    .photo-caption {
-      font-size: 0.78rem;
-      color: #f7c5dc;
-      margin-top: 6px;
-    }
-
-    .photo-tile img.loaded + .photo-placeholder,
-    .photo-tile img.loaded ~ .photo-caption {
-      display: none;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 18px;
     }
 
     .counter-box {
-      background: linear-gradient(145deg, rgba(255, 105, 180, 0.16), rgba(255, 160, 205, 0.07));
+      background: rgba(255, 105, 180, 0.14);
       border: 1px solid rgba(255, 135, 185, 0.32);
       border-radius: 18px;
-      padding: 15px;
-      margin-bottom: 22px;
+      padding: 14px;
+      margin-bottom: 20px;
     }
 
     .counter-label {
@@ -238,71 +150,115 @@
     }
 
     .counter-num {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       font-weight: 800;
       color: #ff7eb9;
     }
 
-    .heart-btn {
-      display: inline-flex;
+    /* زر القلب */
+    .heart-trigger {
+      position: relative;
+      width: 118px;
+      height: 106px;
+      margin: 0 auto;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 15px 28px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #ff4796, #ff85b8);
-      color: #fff;
-      font-weight: 800;
-      font-size: 1.05rem;
+      background: none;
       border: none;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(255, 71, 150, 0.42);
-      animation: beat 1.8s infinite;
-      transition: transform 0.15s;
+      transition: transform 0.16s ease;
     }
 
-    @keyframes beat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.05); }
+    .heart-trigger:active {
+      transform: scale(0.92);
     }
 
-    .heart-btn:active {
-      transform: scale(0.93);
+    .heart-trigger svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 10px 22px rgba(255, 71, 150, 0.45));
     }
 
-    .love-note {
-      margin-top: 12px;
-      font-size: 0.96rem;
-      color: #ffb3d6;
-      min-height: 22px;
-      font-weight: 600;
+    .heart-trigger span {
+      position: relative;
+      z-index: 2;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-top: -6px;
     }
 
-    .spark {
+    /* القلب الأبيض في المنتصف عند الضغط */
+    .center-white-heart-wrap {
+      display: none;
       position: fixed;
-      pointer-events: none;
-      z-index: 10;
-      font-size: 1.45rem;
-      animation: popOut 0.9s ease-out forwards;
+      inset: 0;
+      z-index: 30;
+      background: rgba(10, 3, 7, 0.65);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
 
-    @keyframes popOut {
-      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
-      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.35); opacity: 0; }
+    .center-white-heart-wrap.show {
+      display: flex;
+      animation: popIn 0.28s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.75); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .white-heart-card {
+      position: relative;
+      width: 250px;
+      height: 225px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .white-heart-card svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 14px 32px rgba(255, 255, 255, 0.28));
+    }
+
+    .white-heart-text {
+      position: relative;
+      z-index: 2;
+      color: #b51256;
+      font-weight: 900;
+      font-size: 1.2rem;
+      line-height: 1.45;
+      text-align: center;
+      margin-top: -10px;
+      padding: 0 24px;
+    }
+
+    .white-heart-sub {
+      position: relative;
+      z-index: 2;
+      color: #d63b7a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
-  <div class="bg-hearts" id="bgHearts"></div>
-
   <div class="card">
     <!-- شاشة القفل -->
     <div id="lockScreen">
-      <div class="pill">✨ رسالة خاصة لقلبي ✨</div>
       <h1 class="lock-title">لولي</h1>
-      <p class="lock-sub">
-        يا أحلى صدفة وأجمل حاجة في أيامي.. اكتبي كلمة السر عشان تفتحي الرسالة وتطمني قلبي 🌸
-      </p>
+      <p class="lock-sub">الصفحة دي معمولة مخصوص ليكي.. اكتبي كلمة السر عشان تفتحيها</p>
       <input
         type="text"
         id="passInput"
@@ -316,44 +272,77 @@
 
     <!-- محتوى الرسالة -->
     <div id="letterScreen">
-      <div class="header-icons">🌸💖✨</div>
-      <h2 class="letter-title">إلى لولي ❤️</h2>
+      <div class="couple-frame">
+        <!-- رسم ولد وبنت مرتبطين مع بعض -->
+        <svg class="couple-svg" viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
+          <!-- الولد -->
+          <circle cx="86" cy="42" r="17" fill="#ffd4b8" />
+          <path d="M68 38 C68 22, 104 22, 104 38 C98 31, 74 31, 68 38 Z" fill="#2c1d18" />
+          <circle cx="80" cy="43" r="2.2" fill="#2c1d18" />
+          <circle cx="92" cy="43" r="2.2" fill="#2c1d18" />
+          <path d="M82 50 Q86 54 90 50" stroke="#2c1d18" stroke-width="2" fill="none" stroke-linecap="round" />
+          <rect x="69" y="61" width="34" height="44" rx="12" fill="#ff5ca8" />
+          <rect x="73" y="105" width="11" height="32" rx="5" fill="#2b2438" />
+          <rect x="88" y="105" width="11" height="32" rx="5" fill="#2b2438" />
 
-      <p class="love-letter">
-        يا لولي، وجودك في حياتي بيخلي كل يوم ليه معنى وطعم تاني. ضحكتك بتطمني، وكلامك بيهون عليا أي تعب، وبتمنى من كل قلبي نفضل سوا على طول ومفيش حاجة تفرقنا أبداً.
-      </p>
+          <!-- البنت -->
+          <circle cx="174" cy="44" r="16" fill="#ffe0cc" />
+          <path d="M156 44 C156 22, 192 22, 192 44 L195 76 L153 76 Z" fill="#4a2518" />
+          <circle cx="174" cy="44" r="15" fill="#ffe0cc" />
+          <path d="M158 40 C159 25, 189 25, 190 40 C182 33, 166 33, 158 40 Z" fill="#4a2518" />
+          <circle cx="168" cy="45" r="2.2" fill="#2c1d18" />
+          <circle cx="180" cy="45" r="2.2" fill="#2c1d18" />
+          <path d="M170 52 Q174 56 178 52" stroke="#b84a62" stroke-width="2" fill="none" stroke-linecap="round" />
+          <path d="M158 63 L190 63 L196 106 L152 106 Z" fill="#ff8ec2" />
+          <rect x="162" y="106" width="9" height="31" rx="4.5" fill="#ffd4b8" />
+          <rect x="177" y="106" width="9" height="31" rx="4.5" fill="#ffd4b8" />
 
-      <!-- معرض صور جاهز لإضافة صورك -->
-      <div class="gallery-grid">
-        <div class="photo-tile">
-          <img src="photo1.jpg" alt="صورة 1" onload="this.classList.add('loaded')" onerror="this.style.display='none'" />
-          <div class="photo-placeholder">🌷</div>
-          <div class="photo-caption">أجمل بداية</div>
-        </div>
-        <div class="photo-tile">
-          <img src="photo2.jpg" alt="صورة 2" onload="this.classList.add('loaded')" onerror="this.style.display='none'" />
-          <div class="photo-placeholder">🌙</div>
-          <div class="photo-caption">ليالي حلوة</div>
-        </div>
-        <div class="photo-tile">
-          <img src="photo3.jpg" alt="صورة 3" onload="this.classList.add('loaded')" onerror="this.style.display='none'" />
-          <div class="photo-placeholder">☀️</div>
-          <div class="photo-caption">نور أيامي</div>
-        </div>
-        <div class="photo-tile">
-          <img src="photo4.jpg" alt="صورة 4" onload="this.classList.add('loaded')" onerror="this.style.display='none'" />
-          <div class="photo-placeholder">💖</div>
-          <div class="photo-caption">دايماً سوا</div>
-        </div>
+          <!-- تشابك الأيدي والقلب الرابط بينهم -->
+          <path d="M103 76 Q130 84 156 76" stroke="#ffd4b8" stroke-width="6" fill="none" stroke-linecap="round" />
+          <path d="M130 58 C130 58 114 47 114 36 C114 30 119 26 124 26 C127 26 129 28 130 30 C131 28 133 26 136 26 C141 26 146 30 146 36 C146 47 130 58 130 58 Z" fill="#ff4d94" />
+        </svg>
       </div>
+
+      <h2 class="letter-title">إلى لولي ❤️</h2>
+      <p class="love-letter">
+        وجودك جنبي بيخلي كل يوم أحلى وأقرب لقلبي. بتمنى نفضل سوا دايماً يا لولي.
+      </p>
 
       <div class="counter-box">
         <div class="counter-label">المدة معاً</div>
         <div id="daysCounter" class="counter-num">25 يوم</div>
       </div>
 
-      <button type="button" id="heartBtn" class="heart-btn">❤️ I love you</button>
-      <p id="loveNote" class="love-note"></p>
+      <!-- زر القلب -->
+      <button type="button" id="heartBtn" class="heart-trigger" aria-label="اضغطي على القلب">
+        <svg viewBox="0 0 120 108" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M60 102 C60 102 8 67 8 31 C8 13 22 3 37 3 C48 3 56 9 60 16 C64 9 72 3 83 3 C98 3 112 13 112 31 C112 67 60 102 60 102 Z"
+            fill="url(#pinkHeartGrad)"
+          />
+          <defs>
+            <linearGradient id="pinkHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff4796" />
+              <stop offset="100%" stop-color="#ff85b8" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>اضغطي</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- القلب الأبيض في المنتصف -->
+  <div id="whiteHeartModal" class="center-white-heart-wrap" onclick="this.classList.remove('show')">
+    <div class="white-heart-card" onclick="event.stopPropagation(); this.parentElement.classList.remove('show')">
+      <svg viewBox="0 0 240 216" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M120 204 C120 204 14 134 14 62 C14 26 42 6 74 6 C96 6 112 18 120 32 C128 18 144 6 166 6 C198 6 226 26 226 62 C226 134 120 204 120 204 Z"
+          fill="#ffffff"
+        />
+      </svg>
+      <div class="white-heart-text">بحبك<br />I love you</div>
+      <div id="whiteHeartCount" class="white-heart-sub"></div>
     </div>
   </div>
 
@@ -368,24 +357,12 @@
     const errorMsg = document.getElementById("errorMsg");
     const daysCounter = document.getElementById("daysCounter");
     const heartBtn = document.getElementById("heartBtn");
-    const loveNote = document.getElementById("loveNote");
-    const bgHearts = document.getElementById("bgHearts");
+    const whiteHeartModal = document.getElementById("whiteHeartModal");
+    const whiteHeartCount = document.getElementById("whiteHeartCount");
 
     daysCounter.textContent = `${DAYS_COUNT} يوم`;
 
-    const symbols = ["💖", "✨", "🌸", "💕", "🌷"];
-    for (let i = 0; i < 18; i++) {
-      const el = document.createElement("span");
-      el.className = "floating-item";
-      el.textContent = symbols[i % symbols.length];
-      el.style.left = `${Math.random() * 100}%`;
-      el.style.fontSize = `${14 + Math.random() * 14}px`;
-      el.style.animationDuration = `${7 + Math.random() * 7}s`;
-      el.style.animationDelay = `${Math.random() * 6}s`;
-      bgHearts.appendChild(el);
-    }
-
-    function unlockLetter() {
+    function checkPass() {
       const cleaned = passInput.value.trim().toLowerCase().replace(/\s+/g, " ");
       if (cleaned === SECRET_PASSWORD) {
         errorMsg.textContent = "";
@@ -396,41 +373,16 @@
       }
     }
 
-    unlockBtn.addEventListener("click", unlockLetter);
+    unlockBtn.addEventListener("click", checkPass);
     passInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") unlockLetter();
+      if (e.key === "Enter") checkPass();
     });
 
-    let clicks = 0;
-    const sweetLines = [
-      "بحبك يا لولي ❤️",
-      "أنتِ أجمل حاجة في دنيتي 🌸",
-      "قلبي دايماً معاكي 💖",
-      "ربنا يخليكي ليا وما يحرمنيش منك ✨"
-    ];
-
-    heartBtn.addEventListener("click", function (e) {
-      clicks++;
-      const line = sweetLines[(clicks - 1) % sweetLines.length];
-      loveNote.textContent = `${line} (${clicks})`;
-
-      const rect = heartBtn.getBoundingClientRect();
-      const x = e.clientX || rect.left + rect.width / 2;
-      const y = e.clientY || rect.top + rect.height / 2;
-
-      for (let i = 0; i < 7; i++) {
-        const spark = document.createElement("span");
-        spark.className = "spark";
-        spark.textContent = i % 2 === 0 ? "💖" : "✨";
-        const angle = (Math.PI * 2 * i) / 7;
-        const dist = 55 + Math.random() * 35;
-        spark.style.left = `${x}px`;
-        spark.style.top = `${y}px`;
-        spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-        spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
-        document.body.appendChild(spark);
-        setTimeout(() => spark.remove(), 900);
-      }
+    let heartClicks = 0;
+    heartBtn.addEventListener("click", function () {
+      heartClicks++;
+      whiteHeartCount.textContent = `لولي ❤️ (${heartClicks})`;
+      whiteHeartModal.classList.add("show");
     });
   </script>
 </body>
