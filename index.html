@@ -1,6 +1,166 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إلى لولي ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #491331 0%, #190611 60%, #0b0207 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(36, 11, 25, 0.9);
+      border: 1px solid rgba(255, 130, 185, 0.32);
+      border-radius: 26px;
+      padding: 30px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .lock-title {
+      font-size: 2.3rem;
+      color: #ff79b8;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .lock-sub {
+      color: #ecd0de;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+
+    .pass-input {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 135, 185, 0.4);
+      background: rgba(14, 4, 10, 0.9);
+      color: #fff;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+    }
+
+    .btn-unlock {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff4d9c, #ff87b8);
+      color: #fff;
+      font-size: 1.06rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 77, 156, 0.38);
+    }
+
+    .error-msg {
+      color: #ff859b;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    #letterScreen {
+      display: none;
+      animation: fadeSlide 0.5s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-title {
+      font-size: 1.75rem;
+      color: #ff85bf;
+      margin-bottom: 10px;
+    }
+
+    .love-letter {
+      color: #fae3ee;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .photo-item {
+      position: relative;
+      aspect-ratio: 1 / 1.15;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 110, 175, 0.12);
+      border: 1px solid rgba(255, 140, 192, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      color: #f4c2da;
+      font-size: 0.8rem;
+    }
+
+    .photo-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .photo-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-item img.ready {
+      display: block;
+    }
+
+    .counter-box {
+      background: rgba(255, 105, 180, 0.14);
+      border: 1px solid rgba(255, 135, 185, 0.32);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .counter-label {
+      font-size: 0.88rem;
+      color: #f6bdd8;
+      margin-bottom: 4px;
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لولي ❤️</title>
@@ -18,3 +178,20 @@ button.main{width:100%;padding:12px;border:0;border-radius:12px;background:#ff4d
 .item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .days{background:#3a1029;border-radius:14px;padding:12px;margin:14px 0;font-weight:700;color:#ff85bf}
 .hbtn{background:0;border:0;color:#fff;font-weight
+<div id="modal" onclick="this.classList.remove('show')">
+  <div class="wcard" onclick="event.stopPropagation();this.parentElement.classList.remove('show')">
+    <svg viewBox="0 0 240 216"><path d="M120 204 C120 204 14 134 14 62 C14 26 42 6 74 6 C96 6 112 18 120 32 C128 18 144 6 166 6 C198 6 226 26 226 62 C226 134 120 204 120 204 Z" fill="#fff"/></svg>
+    <div class="wtext">بحبك<br>I love you</div>
+    <div id="wsub"></div>
+  </div>
+</div>
+<script>
+const pw=document.getElementById("pw"),go=document.getElementById("go"),err=document.getElementById("err"),lock=document.getElementById("lock"),app=document.getElementById("app"),hbtn=document.getElementById("hbtn"),modal=document.getElementById("modal"),wsub=document.getElementById("wsub");
+let n=0;
+function check(){if(pw.value.trim().toLowerCase().replace(/\s+/g," ")==="i love you"){err.textContent="";lock.style.display="none";app.style.display="block"}else{err.textContent="كلمة السر غلط ❤️"}}
+go.onclick=check;
+pw.onkeydown=e=>{if(e.key==="Enter")check()};
+hbtn.onclick=()=>{n++;wsub.textContent="لولي ❤️ ("+n+")";modal.classList.add("show")};
+</script>
+</body>
+</html>
