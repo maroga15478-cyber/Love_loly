@@ -1,197 +1,226 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إلى لولي ❤️</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #491331 0%, #190611 60%, #0b0207 100%);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-x: hidden;
-    }
-
-    .card {
-      width: 100%;
-      max-width: 440px;
-      background: rgba(36, 11, 25, 0.9);
-      border: 1px solid rgba(255, 130, 185, 0.32);
-      border-radius: 26px;
-      padding: 30px 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      text-align: center;
-      backdrop-filter: blur(12px);
-    }
-
-    .lock-title {
-      font-size: 2.3rem;
-      color: #ff79b8;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .lock-sub {
-      color: #ecd0de;
-      font-size: 0.98rem;
-      line-height: 1.7;
-      margin-bottom: 22px;
-    }
-
-    .pass-input {
-      width: 100%;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 135, 185, 0.4);
-      background: rgba(14, 4, 10, 0.9);
-      color: #fff;
-      font-size: 1rem;
-      text-align: center;
-      outline: none;
-      margin-bottom: 14px;
-    }
-
-    .btn-unlock {
-      width: 100%;
-      padding: 14px 18px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ff4d9c, #ff87b8);
-      color: #fff;
-      font-size: 1.06rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 25px rgba(255, 77, 156, 0.38);
-    }
-
-    .error-msg {
-      color: #ff859b;
-      font-size: 0.9rem;
-      margin-top: 10px;
-      min-height: 20px;
-    }
-
-    #letterScreen {
-      display: none;
-      animation: fadeSlide 0.5s ease;
-    }
-
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .letter-title {
-      font-size: 1.75rem;
-      color: #ff85bf;
-      margin-bottom: 10px;
-    }
-
-    .love-letter {
-      color: #fae3ee;
-      font-size: 0.98rem;
-      line-height: 1.85;
-      margin-bottom: 18px;
-    }
-
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .photo-item {
-      position: relative;
-      aspect-ratio: 1 / 1.15;
-      border-radius: 16px;
-      overflow: hidden;
-      background: rgba(255, 110, 175, 0.12);
-      border: 1px solid rgba(255, 140, 192, 0.28);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      color: #f4c2da;
-      font-size: 0.8rem;
-    }
-
-    .photo-item.wide {
-      grid-column: span 2;
-      aspect-ratio: 16 / 10;
-    }
-
-    .photo-item img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
-    }
-
-    .photo-item img.ready {
-      display: block;
-    }
-
-    .counter-box {
-      background: rgba(255, 105, 180, 0.14);
-      border: 1px solid rgba(255, 135, 185, 0.32);
-      border-radius: 18px;
-      padding: 14px;
-      margin-bottom: 20px;
-    }
-
-    .counter-label {
-      font-size: 0.88rem;
-      color: #f6bdd8;
-      margin-bottom: 4px;
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لولي ❤️</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إلى لولي ❤️</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;background:#1b0612;color:#fff;font-family:sans-serif;text-align:center}
-.box{width:100%;max-width:420px;background:#2a0b1d;border:1px solid #ff79b8;border-radius:22px;padding:24px 18px}
-h1,h2{color:#ff79b8;margin:0 0 10px}
-input{width:100%;padding:12px;border-radius:12px;border:1px solid #ff79b8;background:#12030b;color:#fff;text-align:center;font-size:1rem;margin-bottom:12px;box-sizing:border-box}
-button.main{width:100%;padding:12px;border:0;border-radius:12px;background:#ff4d9c;color:#fff;font-weight:700;font-size:1rem;cursor:pointer}
-#err{color:#ff859b;min-height:20px;margin-top:8px;font-size:.9rem}
-#app{display:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-.item{position:relative;aspect-ratio:1/1.1;border-radius:14px;overflow:hidden;background:#3a1029;display:flex;align-items:center;justify-content:center;font-size:.8rem;color:#f5c2da}
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{
+  min-height:100vh;
+  background:#1c0613;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  text-align:center;
+}
+.card{
+  width:100%;
+  max-width:430px;
+  background:#2c0c1f;
+  border:1px solid #ff7ab8;
+  border-radius:24px;
+  padding:26px 18px;
+  box-shadow:0 18px 45px rgba(0,0,0,.55);
+}
+h1,h2{color:#ff7ab8;margin-bottom:10px}
+.sub{color:#f2cde0;font-size:.96rem;line-height:1.7;margin-bottom:16px}
+.inp{
+  width:100%;
+  padding:13px;
+  border-radius:12px;
+  border:1px solid #ff7ab8;
+  background:#14040d;
+  color:#fff;
+  text-align:center;
+  font-size:1rem;
+  margin-bottom:12px;
+}
+.btn{
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:12px;
+  background:#ff4d9c;
+  color:#fff;
+  font-size:1rem;
+  font-weight:700;
+  cursor:pointer;
+}
+#err{color:#ff8ea4;min-height:22px;margin-top:8px;font-size:.9rem}
+#letter{display:none}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:16px 0;
+}
+.box{
+  position:relative;
+  aspect-ratio:1/1.12;
+  border-radius:14px;
+  overflow:hidden;
+  background:#3d112b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:.8rem;
+  color:#f5c2da;
+}
 .wide{grid-column:span 2;aspect-ratio:16/10}
-.item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.days{background:#3a1029;border-radius:14px;padding:12px;margin:14px 0;font-weight:700;color:#ff85bf}
-.hbtn{background:0;border:0;color:#fff;font-weight
-<div id="modal" onclick="this.classList.remove('show')">
-  <div class="wcard" onclick="event.stopPropagation();this.parentElement.classList.remove('show')">
-    <svg viewBox="0 0 240 216"><path d="M120 204 C120 204 14 134 14 62 C14 26 42 6 74 6 C96 6 112 18 120 32 C128 18 144 6 166 6 C198 6 226 26 226 62 C226 134 120 204 120 204 Z" fill="#fff"/></svg>
-    <div class="wtext">بحبك<br>I love you</div>
-    <div id="wsub"></div>
+.box img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.counter{
+  background:#3d112b;
+  border:1px solid rgba(255,135,185,.35);
+  border-radius:16px;
+  padding:14px;
+  margin:16px 0;
+}
+.counter span{display:block;font-size:.85rem;color:#f5bdd8}
+.counter strong{font-size:1.5rem;color:#ff82bd}
+.hbtn{
+  position:relative;
+  width:112px;
+  height:100px;
+  border:0;
+  background:0;
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.hbtn span{position:relative;z-index:2;font-size:.92rem}
+#modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.72);
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+#modal.open{display:flex}
+.wcard{
+  position:relative;
+  width:240px;
+  height:214px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.wtxt{
+  position:relative;
+  z-index:2;
+  color:#b51256;
+  font-weight:900;
+  font-size:1.2rem;
+  line-height:1.45;
+}
+#wcount{
+  position:relative;
+  z-index:2;
+  color:#d63b7a;
+  font-size:.8rem;
+  font-weight:700;
+  margin-top:4px;
+}
+svg{position:absolute;inset:0;width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="lock">
+    <h1>لولي</h1>
+    <p class="sub">الصفحة دي معمولة مخصوص ليكي.. اكتبي كلمة السر عشان تفتحيها</p>
+    <input id="pw" class="inp" type="text" placeholder="اكتبي كلمة السر هنا..." autocomplete="off">
+    <button id="unlock" class="btn" type="button">فتح الرسالة ✨</button>
+    <div id="err"></div>
+  </div>
+
+  <div id="letter">
+    <h2>إلى لولي ❤️</h2>
+    <p class="sub">وجودك جنبي بيخلي كل يوم أحلى وأقرب لقلبي. بتمنى نفضل سوا دايماً يا لولي.</p>
+
+    <div class="grid">
+      <div class="box"><img src="pic1.jpg" alt="1" onerror="this.remove()"><span>pic1.jpg</span></div>
+      <div class="box"><img src="pic2.jpg" alt="2" onerror="this.remove()"><span>pic2.jpg</span></div>
+      <div class="box"><img src="pic3.jpg" alt="3" onerror="this.remove()"><span>pic3.jpg</span></div>
+      <div class="box"><img src="pic4.jpg" alt="4" onerror="this.remove()"><span>pic4.jpg</span></div>
+      <div class="box wide"><img src="pic5.jpg" alt="5" onerror="this.remove()"><span>pic5.jpg</span></div>
+    </div>
+
+    <div class="counter">
+      <span>المدة معاً</span>
+      <strong id="days">25 يوم</strong>
+    </div>
+
+    <button id="hbtn" class="hbtn" type="button">
+      <svg viewBox="0 0 120 108">
+        <path d="M60 102 C60 102 8 67 8 31 C8 13 22 3 37 3 C48 3 56 9 60 16 C64 9 72 3 83 3 C98 3 112 13 112 31 C112 67 60 102 60 102 Z" fill="#ff4d9c"/>
+      </svg>
+      <span>اضغطي</span>
+    </button>
   </div>
 </div>
+
+<div id="modal" onclick="this.classList.remove('open')">
+  <div class="wcard" onclick="event.stopPropagation();this.parentElement.classList.remove('open')">
+    <svg viewBox="0 0 240 216">
+      <path d="M120 204 C120 204 14 134 14 62 C14 26 42 6 74 6 C96 6 112 18 120 32 C128 18 144 6 166 6 C198 6 226 26 226 62 C226 134 120 204 120 204 Z" fill="#ffffff"/>
+    </svg>
+    <div class="wtxt">بحبك<br>I love you</div>
+    <div id="wcount"></div>
+  </div>
+</div>
+
 <script>
-const pw=document.getElementById("pw"),go=document.getElementById("go"),err=document.getElementById("err"),lock=document.getElementById("lock"),app=document.getElementById("app"),hbtn=document.getElementById("hbtn"),modal=document.getElementById("modal"),wsub=document.getElementById("wsub");
-let n=0;
-function check(){if(pw.value.trim().toLowerCase().replace(/\s+/g," ")==="i love you"){err.textContent="";lock.style.display="none";app.style.display="block"}else{err.textContent="كلمة السر غلط ❤️"}}
-go.onclick=check;
-pw.onkeydown=e=>{if(e.key==="Enter")check()};
-hbtn.onclick=()=>{n++;wsub.textContent="لولي ❤️ ("+n+")";modal.classList.add("show")};
+const PASS = "i love you";
+const DAYS = 25;
+const pw = document.getElementById("pw");
+const unlock = document.getElementById("unlock");
+const err = document.getElementById("err");
+const lock = document.getElementById("lock");
+const letter = document.getElementById("letter");
+const daysEl = document.getElementById("days");
+const hbtn = document.getElementById("hbtn");
+const modal = document.getElementById("modal");
+const wcount = document.getElementById("wcount");
+let clicks = 0;
+
+daysEl.textContent = DAYS + " يوم";
+
+function checkPass() {
+  const val = pw.value.trim().toLowerCase().replace(/\s+/g, " ");
+  if (val === PASS) {
+    err.textContent = "";
+    lock.style.display = "none";
+    letter.style.display = "block";
+  } else {
+    err.textContent = "كلمة السر غلط، جرّبي تاني ❤️";
+  }
+}
+
+unlock.onclick = checkPass;
+pw.onkeydown = function(e) {
+  if (e.key === "Enter") checkPass();
+};
+hbtn.onclick = function() {
+  clicks++;
+  wcount.textContent = "لولي ❤️ (" + clicks + ")";
+  modal.classList.add("open");
+};
 </script>
 </body>
 </html>
