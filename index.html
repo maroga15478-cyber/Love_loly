@@ -105,29 +105,35 @@
       margin-bottom: 18px;
     }
 
-    .photos-grid {
+    .gallery {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
       margin-bottom: 20px;
     }
 
-    .photo-box {
+    .photo-item {
       position: relative;
-      aspect-ratio: 1 / 1;
+      aspect-ratio: 1 / 1.15;
       border-radius: 16px;
       overflow: hidden;
       background: rgba(255, 110, 175, 0.12);
       border: 1px solid rgba(255, 140, 192, 0.28);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #f4c2da;
-      font-size: 0.85rem;
       padding: 8px;
+      color: #f4c2da;
+      font-size: 0.8rem;
     }
 
-    .photo-box img {
+    .photo-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .photo-item img {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -136,7 +142,7 @@
       display: none;
     }
 
-    .photo-box img.ready {
+    .photo-item img.ready {
       display: block;
     }
 
@@ -254,4 +260,122 @@
 <body>
   <div class="card">
     <div id="lockScreen">
-      <h
+      <h1 class="lock-title">لولي</h1>
+      <p class="lock-sub">الصفحة دي معمولة مخصوص ليكي.. اكتبي كلمة السر عشان تفتحيها</p>
+      <input
+        type="text"
+        id="passInput"
+        class="pass-input"
+        placeholder="اكتبي كلمة السر هنا..."
+        autocomplete="off"
+      />
+      <button type="button" id="unlockBtn" class="btn-unlock">فتح الرسالة ✨</button>
+      <p id="errorMsg" class="error-msg"></p>
+    </div>
+
+    <div id="letterScreen">
+      <h2 class="letter-title">إلى لولي ❤️</h2>
+      <p class="love-letter">
+        وجودك جنبي بيخلي كل يوم أحلى وأقرب لقلبي. بتمنى نفضل سوا دايماً يا لولي.
+      </p>
+
+      <div class="gallery">
+        <div class="photo-item">
+          <img src="pic1.jpg" alt="ماسكين إيد بعض" onload="this.classList.add('ready')" onerror="this.remove()" />
+          <span>ارفع pic1.jpg</span>
+        </div>
+        <div class="photo-item">
+          <img src="pic2.jpg" alt="حضن بالليل" onload="this.classList.add('ready')" onerror="this.remove()" />
+          <span>ارفع pic2.jpg</span>
+        </div>
+        <div class="photo-item">
+          <img src="pic3.jpg" alt="مشي بالليل" onload="this.classList.add('ready')" onerror="this.remove()" />
+          <span>ارفع pic3.jpg</span>
+        </div>
+        <div class="photo-item">
+          <img src="pic4.jpg" alt="الأكواريوم 1" onload="this.classList.add('ready')" onerror="this.remove()" />
+          <span>ارفع pic4.jpg</span>
+        </div>
+        <div class="photo-item wide">
+          <img src="pic5.jpg" alt="الأكواريوم 2" onload="this.classList.add('ready')" onerror="this.remove()" />
+          <span>ارفع pic5.jpg</span>
+        </div>
+      </div>
+
+      <div class="counter-box">
+        <div class="counter-label">المدة معاً</div>
+        <div id="daysCounter" class="counter-num">25 يوم</div>
+      </div>
+
+      <button type="button" id="heartBtn" class="heart-trigger" aria-label="اضغطي على القلب">
+        <svg viewBox="0 0 120 108" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M60 102 C60 102 8 67 8 31 C8 13 22 3 37 3 C48 3 56 9 60 16 C64 9 72 3 83 3 C98 3 112 13 112 31 C112 67 60 102 60 102 Z"
+            fill="url(#pinkHeartGrad)"
+          />
+          <defs>
+            <linearGradient id="pinkHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ff4796" />
+              <stop offset="100%" stop-color="#ff85b8" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>اضغطي</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="whiteHeartModal" class="center-white-heart-wrap" onclick="this.classList.remove('show')">
+    <div class="white-heart-card" onclick="event.stopPropagation(); this.parentElement.classList.remove('show')">
+      <svg viewBox="0 0 240 216" xmlns="http://www.w3.org/2000/svg">
+        <path
+          d="M120 204 C120 204 14 134 14 62 C14 26 42 6 74 6 C96 6 112 18 120 32 C128 18 144 6 166 6 C198 6 226 26 226 62 C226 134 120 204 120 204 Z"
+          fill="#ffffff"
+        />
+      </svg>
+      <div class="white-heart-text">بحبك<br />I love you</div>
+      <div id="whiteHeartCount" class="white-heart-sub"></div>
+    </div>
+  </div>
+
+  <script>
+    const SECRET_PASSWORD = "i love you";
+    const DAYS_COUNT = 25;
+
+    const lockScreen = document.getElementById("lockScreen");
+    const letterScreen = document.getElementById("letterScreen");
+    const passInput = document.getElementById("passInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const daysCounter = document.getElementById("daysCounter");
+    const heartBtn = document.getElementById("heartBtn");
+    const whiteHeartModal = document.getElementById("whiteHeartModal");
+    const whiteHeartCount = document.getElementById("whiteHeartCount");
+
+    daysCounter.textContent = `${DAYS_COUNT} يوم`;
+
+    function checkPass() {
+      const cleaned = passInput.value.trim().toLowerCase().replace(/\s+/g, " ");
+      if (cleaned === SECRET_PASSWORD) {
+        errorMsg.textContent = "";
+        lockScreen.style.display = "none";
+        letterScreen.style.display = "block";
+      } else {
+        errorMsg.textContent = "كلمة السر غلط، جرّبي تاني ❤️";
+      }
+    }
+
+    unlockBtn.addEventListener("click", checkPass);
+    passInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") checkPass();
+    });
+
+    let heartClicks = 0;
+    heartBtn.addEventListener("click", function () {
+      heartClicks++;
+      whiteHeartCount.textContent = `لولي ❤️ (${heartClicks})`;
+      whiteHeartModal.classList.add("show");
+    });
+  </script>
+</body>
+</html>
