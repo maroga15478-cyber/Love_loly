@@ -21,14 +21,11 @@
       justify-content: center;
       padding: 20px;
       overflow-x: hidden;
-      position: relative;
     }
 
     .card {
-      position: relative;
-      z-index: 2;
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: rgba(36, 11, 25, 0.9);
       border: 1px solid rgba(255, 130, 185, 0.32);
       border-radius: 26px;
@@ -63,12 +60,6 @@
       text-align: center;
       outline: none;
       margin-bottom: 14px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .pass-input:focus {
-      border-color: #ff69b4;
-      box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.22);
     }
 
     .btn-unlock {
@@ -82,11 +73,6 @@
       font-weight: 700;
       cursor: pointer;
       box-shadow: 0 10px 25px rgba(255, 77, 156, 0.38);
-      transition: transform 0.15s;
-    }
-
-    .btn-unlock:active {
-      transform: scale(0.97);
     }
 
     .error-msg {
@@ -106,24 +92,8 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .couple-frame {
-      background: linear-gradient(160deg, rgba(255, 110, 175, 0.14), rgba(255, 255, 255, 0.04));
-      border: 1px solid rgba(255, 140, 192, 0.28);
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-
-    .couple-svg {
-      width: 100%;
-      max-width: 260px;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-
     .letter-title {
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       color: #ff85bf;
       margin-bottom: 10px;
     }
@@ -133,6 +103,41 @@
       font-size: 0.98rem;
       line-height: 1.85;
       margin-bottom: 18px;
+    }
+
+    .photos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .photo-box {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 110, 175, 0.12);
+      border: 1px solid rgba(255, 140, 192, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f4c2da;
+      font-size: 0.85rem;
+      padding: 8px;
+    }
+
+    .photo-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-box img.ready {
+      display: block;
     }
 
     .counter-box {
@@ -155,7 +160,6 @@
       color: #ff7eb9;
     }
 
-    /* زر القلب */
     .heart-trigger {
       position: relative;
       width: 118px;
@@ -167,11 +171,6 @@
       background: none;
       border: none;
       cursor: pointer;
-      transition: transform 0.16s ease;
-    }
-
-    .heart-trigger:active {
-      transform: scale(0.92);
     }
 
     .heart-trigger svg {
@@ -189,7 +188,6 @@
       margin-top: -6px;
     }
 
-    /* القلب الأبيض في المنتصف عند الضغط */
     .center-white-heart-wrap {
       display: none;
       position: fixed;
@@ -255,135 +253,5 @@
 </head>
 <body>
   <div class="card">
-    <!-- شاشة القفل -->
     <div id="lockScreen">
-      <h1 class="lock-title">لولي</h1>
-      <p class="lock-sub">الصفحة دي معمولة مخصوص ليكي.. اكتبي كلمة السر عشان تفتحيها</p>
-      <input
-        type="text"
-        id="passInput"
-        class="pass-input"
-        placeholder="اكتبي كلمة السر هنا..."
-        autocomplete="off"
-      />
-      <button type="button" id="unlockBtn" class="btn-unlock">فتح الرسالة ✨</button>
-      <p id="errorMsg" class="error-msg"></p>
-    </div>
-
-    <!-- محتوى الرسالة -->
-    <div id="letterScreen">
-      <div class="couple-frame">
-        <!-- رسم ولد وبنت مرتبطين مع بعض -->
-        <svg class="couple-svg" viewBox="0 0 260 150" xmlns="http://www.w3.org/2000/svg">
-          <!-- الولد -->
-          <circle cx="86" cy="42" r="17" fill="#ffd4b8" />
-          <path d="M68 38 C68 22, 104 22, 104 38 C98 31, 74 31, 68 38 Z" fill="#2c1d18" />
-          <circle cx="80" cy="43" r="2.2" fill="#2c1d18" />
-          <circle cx="92" cy="43" r="2.2" fill="#2c1d18" />
-          <path d="M82 50 Q86 54 90 50" stroke="#2c1d18" stroke-width="2" fill="none" stroke-linecap="round" />
-          <rect x="69" y="61" width="34" height="44" rx="12" fill="#ff5ca8" />
-          <rect x="73" y="105" width="11" height="32" rx="5" fill="#2b2438" />
-          <rect x="88" y="105" width="11" height="32" rx="5" fill="#2b2438" />
-
-          <!-- البنت -->
-          <circle cx="174" cy="44" r="16" fill="#ffe0cc" />
-          <path d="M156 44 C156 22, 192 22, 192 44 L195 76 L153 76 Z" fill="#4a2518" />
-          <circle cx="174" cy="44" r="15" fill="#ffe0cc" />
-          <path d="M158 40 C159 25, 189 25, 190 40 C182 33, 166 33, 158 40 Z" fill="#4a2518" />
-          <circle cx="168" cy="45" r="2.2" fill="#2c1d18" />
-          <circle cx="180" cy="45" r="2.2" fill="#2c1d18" />
-          <path d="M170 52 Q174 56 178 52" stroke="#b84a62" stroke-width="2" fill="none" stroke-linecap="round" />
-          <path d="M158 63 L190 63 L196 106 L152 106 Z" fill="#ff8ec2" />
-          <rect x="162" y="106" width="9" height="31" rx="4.5" fill="#ffd4b8" />
-          <rect x="177" y="106" width="9" height="31" rx="4.5" fill="#ffd4b8" />
-
-          <!-- تشابك الأيدي والقلب الرابط بينهم -->
-          <path d="M103 76 Q130 84 156 76" stroke="#ffd4b8" stroke-width="6" fill="none" stroke-linecap="round" />
-          <path d="M130 58 C130 58 114 47 114 36 C114 30 119 26 124 26 C127 26 129 28 130 30 C131 28 133 26 136 26 C141 26 146 30 146 36 C146 47 130 58 130 58 Z" fill="#ff4d94" />
-        </svg>
-      </div>
-
-      <h2 class="letter-title">إلى لولي ❤️</h2>
-      <p class="love-letter">
-        وجودك جنبي بيخلي كل يوم أحلى وأقرب لقلبي. بتمنى نفضل سوا دايماً يا لولي.
-      </p>
-
-      <div class="counter-box">
-        <div class="counter-label">المدة معاً</div>
-        <div id="daysCounter" class="counter-num">25 يوم</div>
-      </div>
-
-      <!-- زر القلب -->
-      <button type="button" id="heartBtn" class="heart-trigger" aria-label="اضغطي على القلب">
-        <svg viewBox="0 0 120 108" xmlns="http://www.w3.org/2000/svg">
-          <path
-            d="M60 102 C60 102 8 67 8 31 C8 13 22 3 37 3 C48 3 56 9 60 16 C64 9 72 3 83 3 C98 3 112 13 112 31 C112 67 60 102 60 102 Z"
-            fill="url(#pinkHeartGrad)"
-          />
-          <defs>
-            <linearGradient id="pinkHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#ff4796" />
-              <stop offset="100%" stop-color="#ff85b8" />
-            </linearGradient>
-          </defs>
-        </svg>
-        <span>اضغطي</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- القلب الأبيض في المنتصف -->
-  <div id="whiteHeartModal" class="center-white-heart-wrap" onclick="this.classList.remove('show')">
-    <div class="white-heart-card" onclick="event.stopPropagation(); this.parentElement.classList.remove('show')">
-      <svg viewBox="0 0 240 216" xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M120 204 C120 204 14 134 14 62 C14 26 42 6 74 6 C96 6 112 18 120 32 C128 18 144 6 166 6 C198 6 226 26 226 62 C226 134 120 204 120 204 Z"
-          fill="#ffffff"
-        />
-      </svg>
-      <div class="white-heart-text">بحبك<br />I love you</div>
-      <div id="whiteHeartCount" class="white-heart-sub"></div>
-    </div>
-  </div>
-
-  <script>
-    const SECRET_PASSWORD = "i love you";
-    const DAYS_COUNT = 25;
-
-    const lockScreen = document.getElementById("lockScreen");
-    const letterScreen = document.getElementById("letterScreen");
-    const passInput = document.getElementById("passInput");
-    const unlockBtn = document.getElementById("unlockBtn");
-    const errorMsg = document.getElementById("errorMsg");
-    const daysCounter = document.getElementById("daysCounter");
-    const heartBtn = document.getElementById("heartBtn");
-    const whiteHeartModal = document.getElementById("whiteHeartModal");
-    const whiteHeartCount = document.getElementById("whiteHeartCount");
-
-    daysCounter.textContent = `${DAYS_COUNT} يوم`;
-
-    function checkPass() {
-      const cleaned = passInput.value.trim().toLowerCase().replace(/\s+/g, " ");
-      if (cleaned === SECRET_PASSWORD) {
-        errorMsg.textContent = "";
-        lockScreen.style.display = "none";
-        letterScreen.style.display = "block";
-      } else {
-        errorMsg.textContent = "كلمة السر غلط، جرّبي تاني ❤️";
-      }
-    }
-
-    unlockBtn.addEventListener("click", checkPass);
-    passInput.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") checkPass();
-    });
-
-    let heartClicks = 0;
-    heartBtn.addEventListener("click", function () {
-      heartClicks++;
-      whiteHeartCount.textContent = `لولي ❤️ (${heartClicks})`;
-      whiteHeartModal.classList.add("show");
-    });
-  </script>
-</body>
-</html>
+      <h
