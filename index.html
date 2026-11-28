@@ -62,3 +62,99 @@
       margin-bottom: 14px;
     }
 
+    .btn-unlock {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ff4d9c, #ff87b8);
+      color: #fff;
+      font-size: 1.06rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 77, 156, 0.38);
+    }
+
+    .error-msg {
+      color: #ff859b;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    #letterScreen {
+      display: none;
+      animation: fadeSlide 0.5s ease;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-title {
+      font-size: 1.75rem;
+      color: #ff85bf;
+      margin-bottom: 10px;
+    }
+
+    .love-letter {
+      color: #fae3ee;
+      font-size: 0.98rem;
+      line-height: 1.85;
+      margin-bottom: 18px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .photo-item {
+      position: relative;
+      aspect-ratio: 1 / 1.15;
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255, 110, 175, 0.12);
+      border: 1px solid rgba(255, 140, 192, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      color: #f4c2da;
+      font-size: 0.8rem;
+    }
+
+    .photo-item.wide {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .photo-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-item img.ready {
+      display: block;
+    }
+
+    .counter-box {
+      background: rgba(255, 105, 180, 0.14);
+      border: 1px solid rgba(255, 135, 185, 0.32);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 20px;
+    }
+
+    .counter-label {
+      font-size: 0.88rem;
+      color: #f6bdd8;
+      margin-bottom: 4px;
