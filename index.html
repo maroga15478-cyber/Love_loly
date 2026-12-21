@@ -11,90 +11,115 @@
       height: 100%;
       background: #05070c;
       overflow: hidden;
-      font-family: "Cairo", "Tajawal", system-ui, sans-serif;
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
       touch-action: manipulation;
     }
 
+    /* خلفية الكود المتحركة بسلاسة باستخدام GPU */
     .code-bg {
       position: fixed;
       inset: 0;
       overflow: hidden;
-      opacity: 0.14;
       pointer-events: none;
       z-index: 0;
+      opacity: 0.14;
+      will-change: transform;
     }
 
-    .code-scroll {
+    .code-track {
       position: absolute;
-      inset: 0 auto auto 0;
-      width: 100%;
+      left: 0;
+      right: 0;
       padding: 14px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 11px;
-      line-height: 1.5;
-      color: #8ab4f8;
+      line-height: 1.55;
+      color: #8fb4e8;
       white-space: pre;
-      animation: scrollCode 30s linear infinite;
+      transform: translate3d(0, 0, 0);
+      animation: scrollCode 32s linear infinite;
     }
 
     @keyframes scrollCode {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-50%); }
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, -50%, 0); }
     }
 
-    .stage {
-      position: relative;
+    /* توهج خفيف جداً في الخلفية من غير ما يثقل الكانفاس */
+    .glow-bg {
+      position: fixed;
+      left: 50%;
+      top: 47%;
+      width: min(76vw, 420px);
+      height: min(76vw, 420px);
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 70, 140, 0.18) 0%, rgba(255, 45, 120, 0.05) 45%, rgba(0, 0, 0, 0) 72%);
+      pointer-events: none;
       z-index: 1;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      place-items: center;
     }
 
     canvas {
+      position: relative;
+      z-index: 2;
+      display: block;
       width: 100vw;
       height: 100vh;
-      display: block;
     }
 
+    /* الاسم في نص القلب الفاضي */
     .center-name {
       position: fixed;
       left: 50%;
       top: 47%;
-      transform: translate(-50%, -50%) scale(0.88);
-      z-index: 2;
+      transform: translate(-50%, -50%) scale(0.9);
+      z-index: 3;
       pointer-events: none;
       font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
-      font-size: clamp(30px, 7.5vw, 50px);
+      font-size: clamp(32px, 8.5vw, 52px);
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: #fff5f9;
       text-shadow:
-        0 0 12px rgba(255, 105, 165, 0.9),
-        0 0 28px rgba(255, 45, 120, 0.55);
+        0 0 12px rgba(255, 95, 162, 0.85),
+        0 0 28px rgba(255, 45, 125, 0.45);
       opacity: 0;
-      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform, opacity;
     }
 
-    .center-name.visible {
+    .center-name.show {
       opacity: 1;
       transform: translate(-50%, -50%) scale(1);
+    }
+
+    .hint {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.48);
+      background: rgba(12, 16, 26, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 14px;
+      border-radius: 999px;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
   <div class="code-bg">
-    <div class="code-scroll" id="codeScroll"></div>
+    <div class="code-track" id="codeTrack"></div>
   </div>
-
-  <div class="stage">
-    <canvas id="heartGrid"></canvas>
-  </div>
-
+  <div class="glow-bg"></div>
+  <canvas id="scene"></canvas>
   <div class="center-name" id="centerName">lolty</div>
+  <div class="hint">المس الشاشة لإعادة الحركة</div>
 
   <script>
-    const codeBlock = `diamondart.dev
+    // خلفية الكود المتحركة
+    const codeSnippet = `diamondart.dev
   158   x = np.real(np.fft.ifft(np.fft.fft(x) * blur))
   159   y = np.real(np.fft.ifft(np.fft.fft(y) * blur))
   160   scale = 1.0 / np.abs(x).max()
@@ -106,26 +131,58 @@
   289       if t >= 1.0: return self.anchor, np.ones(len(self.anchor))
   324   def points(self, seconds): return np.stack([x, y, z], axis=1)
 `;
-    document.getElementById("codeScroll").textContent = (codeBlock + "\n").repeat(6);
+    document.getElementById("codeTrack").textContent = (codeSnippet + "\n").repeat(6);
 
-    const canvas = document.getElementById("heartGrid");
-    const ctx = canvas.getContext("2d");
+    const canvas = document.getElementById("scene");
+    const ctx = canvas.getContext("2d", { alpha: true });
     const centerName = document.getElementById("centerName");
 
     let w = 0, h = 0, dpr = 1;
-    let cells = [];
+    let items = [];
     let startTime = performance.now();
 
-    // اختبار هل النقطة (nx, ny) داخل القلب أم لا
-    function insideHeart(nx, ny) {
-      // معادلة قلب ضمنية ناعمة
-      const x = nx * 1.15;
-      const y = -ny * 1.15 + 0.12;
-      const a = x * x + y * y - 1;
-      return (a * a * a - x * x * y * y * y) <= 0.08;
+    // معادلة محيط القلب
+    function heartPoint(t) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t)
+      );
+      return { x, y };
     }
 
-    function buildGrid() {
+    // تقسيم محيط القلب بمسافات قوسية متساوية تماماً لمنع التزاحم
+    function buildArcTable(samples = 1400) {
+      const pts = [];
+      let total = 0;
+      let prev = heartPoint(0);
+      pts.push({ x: prev.x, y: prev.y, s: 0 });
+      for (let i = 1; i <= samples; i++) {
+        const t = (i / samples) * Math.PI * 2;
+        const p = heartPoint(t);
+        total += Math.hypot(p.x - prev.x, p.y - prev.y);
+        pts.push({ x: p.x, y: p.y, s: total });
+        prev = p;
+      }
+      return { pts, total };
+    }
+
+    function getPointAt(table, ratio) {
+      const target = ratio * table.total;
+      let lo = 0, hi = table.pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi) >> 1;
+        if (table.pts[mid].s < target) lo = mid + 1;
+        else hi = mid;
+      }
+      return table.pts[lo];
+    }
+
+    const arcTable = buildArcTable();
+
+    function buildHeart() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = window.innerWidth;
       h = window.innerHeight;
@@ -133,104 +190,97 @@
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      cells = [];
-      const size = Math.min(w, h) * 0.78;
-      const cx = w * 0.5;
-      const cy = h * 0.47;
+      items = [];
+      const scale = Math.min(w * 0.0255, h * 0.0195);
 
-      const cols = 13;
-      const rows = 15;
-      const stepX = size / cols;
-      const stepY = size / rows;
+      // إطار خارجي واضح من "بحبك" + إطار داخلي خفيف جنبه (والوسط فاضي تماماً لـ lolty)
+      const rings = [
+        { count: 38, factor: 1.04, size: Math.max(10.5, scale * 1.15), color: "rgba(255, 130, 180, 0.96)" },
+        { count: 30, factor: 0.90, size: Math.max(9.5, scale * 0.98), color: "rgba(255, 90, 155, 0.65)" }
+      ];
 
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const px = cx - (size * 0.5) + (c + 0.5) * stepX;
-          const py = cy - (size * 0.5) + (r + 0.5) * stepY;
+      rings.forEach((ring, rIdx) => {
+        for (let i = 0; i < ring.count; i++) {
+          const ratio = (i + rIdx * 0.5) / ring.count;
+          const p = getPointAt(arcTable, ratio % 1);
 
-          const nx = (px - cx) / (size * 0.48);
-          const ny = (py - cy) / (size * 0.48);
+          const tx = p.x * ring.factor * scale;
+          const ty = p.y * ring.factor * scale;
 
-          if (!insideHeart(nx, ny)) continue;
+          // بداية متفككة بره الشاشة في نفس اتجاه كل كلمة من المركز
+          const angle = Math.atan2(ty, tx);
+          const dist = Math.max(w, h) * 0.55;
+          const sx = Math.cos(angle) * dist;
+          const sy = Math.sin(angle) * dist;
 
-          // تفريغ المركز لاسم lolty
-          const distCenter = Math.hypot(nx, ny + 0.04);
-          if (distCenter < 0.34) continue;
-
-          // اتجاه التفكك من الخارج للداخل حسب زاوية الخلية
-          const angle = Math.atan2(py - cy, px - cx);
-          const scatterDist = Math.max(w, h) * 0.48;
-
-          // إضاءة أهدأ في الوسط وأوضح على الحافة
-          const edgeFactor = Math.min(1, Math.max(0.45, distCenter * 1.15));
-
-          cells.push({
-            tx: px,
-            ty: py,
-            sx: px + Math.cos(angle) * scatterDist,
-            sy: py + Math.sin(angle) * scatterDist,
-            delay: (1 - Math.min(1, distCenter)) * 320,
-            alpha: edgeFactor,
-            fontSize: Math.max(10, Math.min(15, stepX * 0.33))
+          items.push({
+            tx,
+            ty,
+            sx,
+            sy,
+            delay: (i / ring.count) * 420 + rIdx * 120,
+            size: ring.size,
+            color: ring.color
           });
         }
-      }
+      });
     }
 
-    function easeOutExpo(t) {
-      return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
+    function easeOutQuint(t) {
+      return 1 - Math.pow(1 - t, 5);
     }
 
     function restart() {
       startTime = performance.now();
-      centerName.classList.remove("visible");
+      centerName.classList.remove("show");
     }
 
-    window.addEventListener("resize", buildGrid);
+    window.addEventListener("resize", buildHeart);
     window.addEventListener("pointerdown", restart);
-    buildGrid();
+    buildHeart();
 
-    function frame(now) {
+    const ASSEMBLE_MS = 1650;
+
+    function animate(now) {
       const elapsed = now - startTime;
       ctx.clearRect(0, 0, w, h);
 
       const cx = w * 0.5;
       const cy = h * 0.47;
-      const duration = 1400;
 
-      if (elapsed > duration * 0.72) {
-        centerName.classList.add("visible");
+      // إظهار lolty بسلاسة بعد ما الحواف تبدأ تتقفل
+      if (elapsed > ASSEMBLE_MS * 0.58) {
+        centerName.classList.add("show");
       }
 
-      const done = elapsed > duration + 360;
-      const beat = done ? 1 + 0.025 * Math.sin((now - startTime) * 0.0045) : 1;
+      // نبض خفيف وناعم جداً بعد اكتمال التجميع
+      const settled = elapsed > ASSEMBLE_MS + 520;
+      const beat = settled
+        ? 1 + 0.032 * Math.sin((now - startTime) * 0.0038)
+        : 1;
 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      for (let i = 0; i < cells.length; i++) {
-        const cell = cells[i];
-        const local = Math.max(0, Math.min(1, (elapsed - cell.delay) / duration));
-        const k = easeOutExpo(local);
+      for (let i = 0; i < items.length; i++) {
+        const it = items[i];
+        const t = Math.max(0, Math.min(1, (elapsed - it.delay) / ASSEMBLE_MS));
+        const k = easeOutQuint(t);
 
-        const baseX = cell.sx + (cell.tx - cell.sx) * k;
-        const baseY = cell.sy + (cell.ty - cell.sy) * k;
+        const x = cx + (it.sx + (it.tx - it.sx) * k) * beat;
+        const y = cy + (it.sy + (it.ty - it.sy) * k) * beat;
 
-        const x = cx + (baseX - cx) * beat;
-        const y = cy + (baseY - cy) * beat;
-
-        ctx.font = `700 ${cell.fontSize.toFixed(1)}px "Cairo", "Tajawal", sans-serif`;
-        ctx.fillStyle = `rgba(255, 118, 172, ${(cell.alpha * (0.15 + k * 0.85)).toFixed(3)})`;
-        ctx.shadowColor = "rgba(255, 65, 140, 0.45)";
-        ctx.shadowBlur = 6;
+        ctx.globalAlpha = 0.15 + k * 0.85;
+        ctx.font = `700 ${it.size.toFixed(1)}px "Cairo", "Tajawal", sans-serif`;
+        ctx.fillStyle = it.color;
         ctx.fillText("بحبك", x, y);
       }
 
-      ctx.shadowBlur = 0;
-      requestAnimationFrame(frame);
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
     }
 
-    requestAnimationFrame(frame);
+    requestAnimationFrame(animate);
   </script>
 </body>
 </html>
