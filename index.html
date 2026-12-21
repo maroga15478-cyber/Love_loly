@@ -3,307 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>lolty — بحبك</title>
+  <title>lolty</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
-      background: #06080d;
+      background: #05070c;
       overflow: hidden;
-      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
-      color: #fff;
+      font-family: "Cairo", "Tajawal", system-ui, sans-serif;
       touch-action: manipulation;
     }
 
-    .code-layer {
+    .code-bg {
       position: fixed;
       inset: 0;
       overflow: hidden;
-      z-index: 0;
+      opacity: 0.14;
       pointer-events: none;
-      opacity: 0.2;
-      mask-image: radial-gradient(circle at 50% 46%, rgba(0,0,0,0.35) 18%, rgba(0,0,0,1) 76%);
-      -webkit-mask-image: radial-gradient(circle at 50% 46%, rgba(0,0,0,0.35) 18%, rgba(0,0,0,1) 76%);
+      z-index: 0;
     }
 
-    .code-track {
+    .code-scroll {
       position: absolute;
-      left: 0;
-      right: 0;
-      padding: 16px 14px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11.5px;
-      line-height: 1.55;
-      color: #8fb4e8;
+      inset: 0 auto auto 0;
+      width: 100%;
+      padding: 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      color: #8ab4f8;
       white-space: pre;
-      animation: codeScroll 28s linear infinite;
+      animation: scrollCode 30s linear infinite;
     }
 
-    .code-title {
-      color: rgba(255, 255, 255, 0.55);
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    @keyframes codeScroll {
-      0%   { transform: translateY(0%); }
+    @keyframes scrollCode {
+      0% { transform: translateY(0); }
       100% { transform: translateY(-50%); }
     }
 
-    canvas {
+    .stage {
       position: relative;
       z-index: 1;
-      display: block;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    canvas {
       width: 100vw;
       height: 100vh;
+      display: block;
     }
 
-    .center-label {
+    .center-name {
       position: fixed;
       left: 50%;
-      top: 46%;
-      transform: translate(-50%, -50%) scale(0.9);
+      top: 47%;
+      transform: translate(-50%, -50%) scale(0.88);
       z-index: 2;
       pointer-events: none;
-      text-align: center;
       font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
-      font-size: clamp(32px, 8vw, 54px);
+      font-size: clamp(30px, 7.5vw, 50px);
       font-weight: 800;
-      letter-spacing: 0.08em;
-      color: #fff6fa;
+      letter-spacing: 0.06em;
+      color: #fff5f9;
       text-shadow:
-        0 0 14px rgba(255, 95, 162, 0.9),
-        0 0 32px rgba(255, 45, 125, 0.55);
+        0 0 12px rgba(255, 105, 165, 0.9),
+        0 0 28px rgba(255, 45, 120, 0.55);
       opacity: 0;
-      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .center-label.show {
+    .center-name.visible {
       opacity: 1;
       transform: translate(-50%, -50%) scale(1);
-    }
-
-    .hint {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 3;
-      font-size: 12px;
-      color: rgba(255, 255, 255, 0.55);
-      background: rgba(12, 16, 26, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 6px 14px;
-      border-radius: 999px;
-      backdrop-filter: blur(8px);
-      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <div class="code-layer">
-    <div class="code-track" id="codeTrack"></div>
+  <div class="code-bg">
+    <div class="code-scroll" id="codeScroll"></div>
   </div>
 
-  <canvas id="scene"></canvas>
-  <div class="center-label" id="centerLabel">lolty</div>
-  <div class="hint">المس الشاشة لإعادة تجميع القلب</div>
+  <div class="stage">
+    <canvas id="heartGrid"></canvas>
+  </div>
+
+  <div class="center-name" id="centerName">lolty</div>
 
   <script>
-    const baseCode = `diamondart.dev
+    const codeBlock = `diamondart.dev
   158   x = np.real(np.fft.ifft(np.fft.fft(x) * blur))
   159   y = np.real(np.fft.ifft(np.fft.fft(y) * blur))
   160   scale = 1.0 / np.abs(x).max()
   161   y = (y - 0.5 * (y.max() + y.min())) * scale
   162   return np.stack([x * scale, y], axis=1)
-
-  179   def heart_depth(outline: np.ndarray, x: np.ndarray, y: np.ndarray):
+  179   def heart_depth(outline, x, y):
   180       return THICKNESS * np.sqrt(np.clip(edge_distance(outline, x, y) / 0.55, 0.0, 1.0))
-
-  288   def positions(self, t: float) -> tuple[np.ndarray, np.ndarray]:
-  289       if t >= 1.0:
-  290           return self.anchor, np.ones(len(self.anchor))
-  291       grow = ease_out((t - self.start) / FLIGHT)
-  292       return self.scatter[:, k] * grow
-
-  324   def points(self, seconds: float):
-        return np.stack([x, y, z], axis=1)
+  288   def positions(self, t):
+  289       if t >= 1.0: return self.anchor, np.ones(len(self.anchor))
+  324   def points(self, seconds): return np.stack([x, y, z], axis=1)
 `;
-    const codeTrack = document.getElementById("codeTrack");
-    codeTrack.innerHTML = `<div class="code-title">diamondart.dev</div>` + (baseCode + "\n").repeat(4);
+    document.getElementById("codeScroll").textContent = (codeBlock + "\n").repeat(6);
 
-    const canvas = document.getElementById("scene");
+    const canvas = document.getElementById("heartGrid");
     const ctx = canvas.getContext("2d");
-    const centerLabel = document.getElementById("centerLabel");
+    const centerName = document.getElementById("centerName");
 
     let w = 0, h = 0, dpr = 1;
-    function resize() {
+    let cells = [];
+    let startTime = performance.now();
+
+    // اختبار هل النقطة (nx, ny) داخل القلب أم لا
+    function insideHeart(nx, ny) {
+      // معادلة قلب ضمنية ناعمة
+      const x = nx * 1.15;
+      const y = -ny * 1.15 + 0.12;
+      const a = x * x + y * y - 1;
+      return (a * a * a - x * x * y * y * y) <= 0.08;
+    }
+
+    function buildGrid() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
+      w = window.innerWidth;
+      h = window.innerHeight;
       canvas.width = w * dpr;
       canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    window.addEventListener("resize", resize);
-    resize();
 
-    function heartRaw(t) {
-      const x = 16 * Math.pow(Math.sin(t), 3);
-      const y = -(
-        13 * Math.cos(t) -
-        5 * Math.cos(2 * t) -
-        2 * Math.cos(3 * t) -
-        Math.cos(4 * t)
-      );
-      return { x, y };
-    }
+      cells = [];
+      const size = Math.min(w, h) * 0.78;
+      const cx = w * 0.5;
+      const cy = h * 0.47;
 
-    // أخذ عينات متساوية الطول على محيط القلب لتفادي التزاحم
-    function sampleArcLengthHeart(samples = 1600) {
-      const pts = [];
-      let total = 0;
-      let prev = heartRaw(0);
-      pts.push({ t: 0, x: prev.x, y: prev.y, s: 0 });
-      for (let i = 1; i <= samples; i++) {
-        const t = (i / samples) * Math.PI * 2;
-        const p = heartRaw(t);
-        total += Math.hypot(p.x - prev.x, p.y - prev.y);
-        pts.push({ t, x: p.x, y: p.y, s: total });
-        prev = p;
+      const cols = 13;
+      const rows = 15;
+      const stepX = size / cols;
+      const stepY = size / rows;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const px = cx - (size * 0.5) + (c + 0.5) * stepX;
+          const py = cy - (size * 0.5) + (r + 0.5) * stepY;
+
+          const nx = (px - cx) / (size * 0.48);
+          const ny = (py - cy) / (size * 0.48);
+
+          if (!insideHeart(nx, ny)) continue;
+
+          // تفريغ المركز لاسم lolty
+          const distCenter = Math.hypot(nx, ny + 0.04);
+          if (distCenter < 0.34) continue;
+
+          // اتجاه التفكك من الخارج للداخل حسب زاوية الخلية
+          const angle = Math.atan2(py - cy, px - cx);
+          const scatterDist = Math.max(w, h) * 0.48;
+
+          // إضاءة أهدأ في الوسط وأوضح على الحافة
+          const edgeFactor = Math.min(1, Math.max(0.45, distCenter * 1.15));
+
+          cells.push({
+            tx: px,
+            ty: py,
+            sx: px + Math.cos(angle) * scatterDist,
+            sy: py + Math.sin(angle) * scatterDist,
+            delay: (1 - Math.min(1, distCenter)) * 320,
+            alpha: edgeFactor,
+            fontSize: Math.max(10, Math.min(15, stepX * 0.33))
+          });
+        }
       }
-      return { pts, total };
     }
 
-    function pointAtArc(table, ratio) {
-      const target = ((ratio % 1) + 1) % 1 * table.total;
-      let lo = 0, hi = table.pts.length - 1;
-      while (lo < hi) {
-        const mid = (lo + hi) >> 1;
-        if (table.pts[mid].s < target) lo = mid + 1;
-        else hi = mid;
-      }
-      return table.pts[lo];
+    function easeOutExpo(t) {
+      return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
     }
-
-    // بناء 3 طبقات متناسقة من «بحبك» حول القلب مع إبقاء المركز فارغًا لـ lolty
-    const arcTable = sampleArcLengthHeart(1800);
-    const layers = [
-      { count: 52, scale: 1.02, size: 13.5, alpha: 0.95, hue: 344 },
-      { count: 44, scale: 0.90, size: 12.0, alpha: 0.80, hue: 350 },
-      { count: 34, scale: 0.78, size: 10.5, alpha: 0.62, hue: 356 }
-    ];
-
-    const nodes = [];
-    layers.forEach((layer, layerIdx) => {
-      for (let i = 0; i < layer.count; i++) {
-        const ratio = i / layer.count;
-        const p = pointAtArc(arcTable, ratio);
-        const tx = p.x * layer.scale;
-        const ty = p.y * layer.scale;
-
-        // استبعاد أي نقطة قريبة جدًا من مركز lolty
-        const distFromCenter = Math.hypot(tx, ty + 1.2);
-        if (distFromCenter < 5.6) continue;
-
-        // تفكك دائري منظم يبدأ من الخارج ويندمج بزاوية متناسقة
-        const angle = ratio * Math.PI * 2 + layerIdx * 0.35;
-        const radius = 1.05 + layerIdx * 0.16;
-
-        nodes.push({
-          text: "بحبك",
-          tx,
-          ty,
-          sx: Math.cos(angle) * radius,
-          sy: Math.sin(angle) * radius,
-          layerIdx,
-          ratio,
-          size: layer.size,
-          alphaBase: layer.alpha,
-          hue: layer.hue
-        });
-      }
-    });
-
-    function easeInOutCubic(x) {
-      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-    }
-
-    let animStart = performance.now();
-    const ASSEMBLE_MS = 2300;
 
     function restart() {
-      animStart = performance.now();
-      centerLabel.classList.remove("show");
+      startTime = performance.now();
+      centerName.classList.remove("visible");
     }
-    window.addEventListener("pointerdown", restart);
 
-    function draw(now) {
-      const elapsed = now - animStart;
+    window.addEventListener("resize", buildGrid);
+    window.addEventListener("pointerdown", restart);
+    buildGrid();
+
+    function frame(now) {
+      const elapsed = now - startTime;
       ctx.clearRect(0, 0, w, h);
 
       const cx = w * 0.5;
-      const cy = h * 0.455;
-      const scale = Math.min(w * 0.026, h * 0.018);
+      const cy = h * 0.47;
+      const duration = 1400;
 
-      // تقدم التجميع متدرج حسب الطبقة (مش عشوائي لكل كلمة)
-      const rawProgress = Math.min(1, elapsed / ASSEMBLE_MS);
-
-      if (rawProgress > 0.72) {
-        centerLabel.classList.add("show");
+      if (elapsed > duration * 0.72) {
+        centerName.classList.add("visible");
       }
 
-      // نبض موحد للقلب بعد التجميع
-      const beatPhase = Math.max(0, (elapsed - ASSEMBLE_MS) * 0.0042);
-      const pulse = rawProgress >= 1
-        ? 1 + 0.032 * Math.sin(beatPhase) + 0.012 * Math.sin(beatPhase * 2)
-        : 1;
-
-      // هالة خفيفة حول الإطار
-      const grad = ctx.createRadialGradient(cx, cy, scale * 5, cx, cy, scale * 21);
-      grad.addColorStop(0, "rgba(255, 70, 140, 0.02)");
-      grad.addColorStop(0.68, "rgba(255, 65, 140, 0.14)");
-      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      const done = elapsed > duration + 360;
+      const beat = done ? 1 + 0.025 * Math.sin((now - startTime) * 0.0045) : 1;
 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      for (let i = 0; i < nodes.length; i++) {
-        const n = nodes[i];
-        const layerDelay = n.layerIdx * 0.1;
-        const p = Math.max(0, Math.min(1, (rawProgress - layerDelay) / (1 - layerDelay)));
-        const k = easeInOutCubic(p);
+      for (let i = 0; i < cells.length; i++) {
+        const cell = cells[i];
+        const local = Math.max(0, Math.min(1, (elapsed - cell.delay) / duration));
+        const k = easeOutExpo(local);
 
-        const targetX = cx + n.tx * scale * pulse;
-        const targetY = cy + n.ty * scale * pulse;
+        const baseX = cell.sx + (cell.tx - cell.sx) * k;
+        const baseY = cell.sy + (cell.ty - cell.sy) * k;
 
-        const startX = cx + n.sx * Math.min(w, h) * 0.58;
-        const startY = cy + n.sy * Math.min(w, h) * 0.58;
+        const x = cx + (baseX - cx) * beat;
+        const y = cy + (baseY - cy) * beat;
 
-        // موجة نبض متناسقة على المحيط بعد الاكتمال
-        const wave = rawProgress >= 1
-          ? Math.sin(beatPhase - n.ratio * Math.PI * 2) * 1.4
-          : 0;
-
-        const x = startX + (targetX - startX) * k + wave * 0.4;
-        const y = startY + (targetY - startY) * k + wave;
-
-        const alpha = (0.18 + k * 0.82) * n.alphaBase;
-        ctx.font = `700 ${n.size}px "Cairo", "Tajawal", sans-serif`;
-        ctx.fillStyle = `hsla(${n.hue}, 95%, 76%, ${alpha.toFixed(2)})`;
-        ctx.shadowColor = `hsla(${n.hue}, 100%, 62%, ${(alpha * 0.65).toFixed(2)})`;
-        ctx.shadowBlur = 7;
-        ctx.fillText(n.text, x, y);
+        ctx.font = `700 ${cell.fontSize.toFixed(1)}px "Cairo", "Tajawal", sans-serif`;
+        ctx.fillStyle = `rgba(255, 118, 172, ${(cell.alpha * (0.15 + k * 0.85)).toFixed(3)})`;
+        ctx.shadowColor = "rgba(255, 65, 140, 0.45)";
+        ctx.shadowBlur = 6;
+        ctx.fillText("بحبك", x, y);
       }
 
       ctx.shadowBlur = 0;
-      requestAnimationFrame(draw);
+      requestAnimationFrame(frame);
     }
 
-    requestAnimationFrame(draw);
+    requestAnimationFrame(frame);
   </script>
 </body>
 </html>
