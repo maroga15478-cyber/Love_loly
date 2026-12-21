@@ -1,226 +1,218 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>إلى لولي ❤️</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
-body{
-  min-height:100vh;
-  background:#1c0613;
-  color:#fff;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-  text-align:center;
-}
-.card{
-  width:100%;
-  max-width:430px;
-  background:#2c0c1f;
-  border:1px solid #ff7ab8;
-  border-radius:24px;
-  padding:26px 18px;
-  box-shadow:0 18px 45px rgba(0,0,0,.55);
-}
-h1,h2{color:#ff7ab8;margin-bottom:10px}
-.sub{color:#f2cde0;font-size:.96rem;line-height:1.7;margin-bottom:16px}
-.inp{
-  width:100%;
-  padding:13px;
-  border-radius:12px;
-  border:1px solid #ff7ab8;
-  background:#14040d;
-  color:#fff;
-  text-align:center;
-  font-size:1rem;
-  margin-bottom:12px;
-}
-.btn{
-  width:100%;
-  padding:13px;
-  border:0;
-  border-radius:12px;
-  background:#ff4d9c;
-  color:#fff;
-  font-size:1rem;
-  font-weight:700;
-  cursor:pointer;
-}
-#err{color:#ff8ea4;min-height:22px;margin-top:8px;font-size:.9rem}
-#letter{display:none}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin:16px 0;
-}
-.box{
-  position:relative;
-  aspect-ratio:1/1.12;
-  border-radius:14px;
-  overflow:hidden;
-  background:#3d112b;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:.8rem;
-  color:#f5c2da;
-}
-.wide{grid-column:span 2;aspect-ratio:16/10}
-.box img{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.counter{
-  background:#3d112b;
-  border:1px solid rgba(255,135,185,.35);
-  border-radius:16px;
-  padding:14px;
-  margin:16px 0;
-}
-.counter span{display:block;font-size:.85rem;color:#f5bdd8}
-.counter strong{font-size:1.5rem;color:#ff82bd}
-.hbtn{
-  position:relative;
-  width:112px;
-  height:100px;
-  border:0;
-  background:0;
-  color:#fff;
-  font-weight:800;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-}
-.hbtn span{position:relative;z-index:2;font-size:.92rem}
-#modal{
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,.72);
-  align-items:center;
-  justify-content:center;
-  z-index:50;
-}
-#modal.open{display:flex}
-.wcard{
-  position:relative;
-  width:240px;
-  height:214px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-}
-.wtxt{
-  position:relative;
-  z-index:2;
-  color:#b51256;
-  font-weight:900;
-  font-size:1.2rem;
-  line-height:1.45;
-}
-#wcount{
-  position:relative;
-  z-index:2;
-  color:#d63b7a;
-  font-size:.8rem;
-  font-weight:700;
-  margin-top:4px;
-}
-svg{position:absolute;inset:0;width:100%;height:100%}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>diamondart.dev — Love Heart</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #07090f;
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #fff;
+      touch-action: manipulation;
+    }
+
+    /* خلفية الكود الباهتة مثل الفيديو */
+    .code-bg {
+      position: fixed;
+      inset: 0;
+      padding: 18px 14px;
+      font-size: 11px;
+      line-height: 1.55;
+      color: rgba(148, 175, 210, 0.14);
+      white-space: pre;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+    .code-header {
+      color: rgba(255, 255, 255, 0.28);
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Canvas القلب المتحرك */
+    canvas {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    /* لمسة خفيفة في الأسفل */
+    .hint {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      background: rgba(15, 20, 32, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body>
-<div class="card">
-  <div id="lock">
-    <h1>لولي</h1>
-    <p class="sub">الصفحة دي معمولة مخصوص ليكي.. اكتبي كلمة السر عشان تفتحيها</p>
-    <input id="pw" class="inp" type="text" placeholder="اكتبي كلمة السر هنا..." autocomplete="off">
-    <button id="unlock" class="btn" type="button">فتح الرسالة ✨</button>
-    <div id="err"></div>
-  </div>
+  <div class="code-bg" id="codeBg"></div>
+  <canvas id="heartCanvas"></canvas>
+  <div class="hint">المس الشاشة لتغيير سرعة النبض</div>
 
-  <div id="letter">
-    <h2>إلى لولي ❤️</h2>
-    <p class="sub">وجودك جنبي بيخلي كل يوم أحلى وأقرب لقلبي. بتمنى نفضل سوا دايماً يا لولي.</p>
+  <script>
+    // 1) نص الكود الخلفي (تقدر تغيره لأي كود تحبه)
+    const codeSnippet = `diamondart.dev
 
-    <div class="grid">
-      <div class="box"><img src="pic1.jpg" alt="1" onerror="this.remove()"><span>pic1.jpg</span></div>
-      <div class="box"><img src="pic2.jpg" alt="2" onerror="this.remove()"><span>pic2.jpg</span></div>
-      <div class="box"><img src="pic3.jpg" alt="3" onerror="this.remove()"><span>pic3.jpg</span></div>
-      <div class="box"><img src="pic4.jpg" alt="4" onerror="this.remove()"><span>pic4.jpg</span></div>
-      <div class="box wide"><img src="pic5.jpg" alt="5" onerror="this.remove()"><span>pic5.jpg</span></div>
-    </div>
+  158   x = np.real(np.fft.ifft(np.fft.fft(x) * blur))
+  159   y = np.real(np.fft.ifft(np.fft.fft(y) * blur))
+  160   scale = 1.0 / np.abs(x).max()
+  161   y = (y - 0.5 * (y.max() + y.min())) * scale
+  162   return np.stack([x * scale, y], axis=1)
 
-    <div class="counter">
-      <span>المدة معاً</span>
-      <strong id="days">25 يوم</strong>
-    </div>
+  179   def heart_depth(outline: np.ndarray, x: np.ndarray, y: np.ndarray):
+  180       return THICKNESS * np.sqrt(np.clip(edge_distance(outline, x, y) / 0.55, 0.0, 1.0))
 
-    <button id="hbtn" class="hbtn" type="button">
-      <svg viewBox="0 0 120 108">
-        <path d="M60 102 C60 102 8 67 8 31 C8 13 22 3 37 3 C48 3 56 9 60 16 C64 9 72 3 83 3 C98 3 112 13 112 31 C112 67 60 102 60 102 Z" fill="#ff4d9c"/>
-      </svg>
-      <span>اضغطي</span>
-    </button>
-  </div>
-</div>
+  288   def positions(self, t: float) -> tuple[np.ndarray, np.ndarray]:
+  289       if t >= 1.0:
+  290           return self.anchor, np.ones(len(self.anchor))
+  291       grow = ease_out((t - self.start) / FLIGHT)
+  292       return self.scatter[:, k] * grow
 
-<div id="modal" onclick="this.classList.remove('open')">
-  <div class="wcard" onclick="event.stopPropagation();this.parentElement.classList.remove('open')">
-    <svg viewBox="0 0 240 216">
-      <path d="M120 204 C120 204 14 134 14 62 C14 26 42 6 74 6 C96 6 112 18 120 32 C128 18 144 6 166 6 C198 6 226 26 226 62 C226 134 120 204 120 204 Z" fill="#ffffff"/>
-    </svg>
-    <div class="wtxt">بحبك<br>I love you</div>
-    <div id="wcount"></div>
-  </div>
-</div>
+  324   def points(self, seconds: float):
+        return np.stack([x, y, z], axis=1)`;
+    document.getElementById("codeBg").textContent = codeSnippet;
 
-<script>
-const PASS = "i love you";
-const DAYS = 25;
-const pw = document.getElementById("pw");
-const unlock = document.getElementById("unlock");
-const err = document.getElementById("err");
-const lock = document.getElementById("lock");
-const letter = document.getElementById("letter");
-const daysEl = document.getElementById("days");
-const hbtn = document.getElementById("hbtn");
-const modal = document.getElementById("modal");
-const wcount = document.getElementById("wcount");
-let clicks = 0;
+    // 2) الكلمات داخل القلب
+    const phrases = [
+      "أحبك", "I love you", "Te amo", "Je t'aime", "Ich liebe dich",
+      "Ti amo", "사랑해요", "愛してる", "Я тебя люблю", "Eu te amo",
+      "Seni seviyorum", "Jag älskar dig", "Nakupenda", "Te iubesc",
+      "Kocham cię", "Szeretlek", "أحبكِ", "Σ' αγαπώ"
+    ];
 
-daysEl.textContent = DAYS + " يوم";
+    const canvas = document.getElementById("heartCanvas");
+    const ctx = canvas.getContext("2d");
 
-function checkPass() {
-  const val = pw.value.trim().toLowerCase().replace(/\s+/g, " ");
-  if (val === PASS) {
-    err.textContent = "";
-    lock.style.display = "none";
-    letter.style.display = "block";
-  } else {
-    err.textContent = "كلمة السر غلط، جرّبي تاني ❤️";
-  }
-}
+    let w, h, dpr;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize);
+    resize();
 
-unlock.onclick = checkPass;
-pw.onkeydown = function(e) {
-  if (e.key === "Enter") checkPass();
-};
-hbtn.onclick = function() {
-  clicks++;
-  wcount.textContent = "لولي ❤️ (" + clicks + ")";
-  modal.classList.add("open");
-};
-</script>
+    // معادلة القلب البارامترية
+    function heartPoint(t) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = -(
+        13 * Math.cos(t) -
+        5 * Math.cos(2 * t) -
+        2 * Math.cos(3 * t) -
+        Math.cos(4 * t)
+      );
+      return { x, y };
+    }
+
+    // توليد نقاط موزعة داخل القلب مع عمق ثلاثي الأبعاد وهمي
+    const particles = [];
+    const COUNT = 210;
+
+    for (let i = 0; i < COUNT; i++) {
+      const t = Math.random() * Math.PI * 2;
+      const edge = heartPoint(t);
+      // توزيع يركز شوية على الحواف والداخل
+      const r = Math.pow(Math.random(), 0.55);
+      const bx = edge.x * r;
+      const by = edge.y * r;
+      const depth = (Math.random() - 0.5) * 2; // -1 إلى 1
+
+      particles.push({
+        bx,
+        by,
+        depth,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.8 + Math.random() * 1.4,
+        text: phrases[i % phrases.length],
+        baseSize: 10 + Math.random() * 7,
+        hue: 335 + Math.random() * 25 // درجات الوردي والأحمر
+      });
+    }
+
+    let pulseSpeed = 1;
+    window.addEventListener("pointerdown", () => {
+      pulseSpeed = pulseSpeed === 1 ? 2.1 : pulseSpeed === 2.1 ? 0.6 : 1;
+    });
+
+    let start = performance.now();
+    function render(now) {
+      const t = ((now - start) / 1000) * pulseSpeed;
+      ctx.clearRect(0, 0, w, h);
+
+      // توهج خلفي للقلب
+      const cx = w * 0.5;
+      const cy = h * 0.43;
+      const beat = 1 + 0.06 * Math.sin(t * 2.8) + 0.025 * Math.sin(t * 5.6);
+      const scale = Math.min(w, h) * 0.026 * beat;
+
+      const glow = ctx.createRadialGradient(cx, cy, scale * 2, cx, cy, scale * 18);
+      glow.addColorStop(0, "rgba(255, 90, 150, 0.22)");
+      glow.addColorStop(0.6, "rgba(210, 50, 120, 0.07)");
+      glow.addColorStop(1, "rgba(0, 0, 0, 0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, w, h);
+
+      // ترتيب حسب العمق لرسم ثلاثي الأبعاد أنعم
+      const yaw = Math.sin(t * 0.7) * 0.35;
+      const cosY = Math.cos(yaw);
+      const sinY = Math.sin(yaw);
+
+      const projected = particles.map(p => {
+        const px = p.bx * scale;
+        const py = p.by * scale;
+        const pz = p.depth * scale * 4;
+
+        // دوران خفيف حول المحور الرأسي
+        const rx = px * cosY - pz * sinY;
+        const rz = px * sinY + pz * cosY;
+
+        const perspective = 420 / (420 + rz);
+        const sx = cx + rx * perspective + Math.cos(t * p.speed + p.phase) * 2.2;
+        const sy = cy + py * perspective + Math.sin(t * p.speed + p.phase) * 2.2;
+        const alpha = Math.max(0.2, Math.min(1, (perspective - 0.55) * 1.35));
+
+        return { p, sx, sy, rz, perspective, alpha };
+      }).sort((a, b) => a.rz - b.rz);
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      for (const item of projected) {
+        const { p, sx, sy, perspective, alpha } = item;
+        const fontSize = Math.max(8, p.baseSize * perspective * (0.92 + 0.08 * Math.sin(t * 3 + p.phase)));
+        ctx.font = `600 ${fontSize.toFixed(1)}px system-ui, -apple-system, sans-serif`;
+        ctx.fillStyle = `hsla(${p.hue}, 95%, 76%, ${alpha.toFixed(2)})`;
+        ctx.shadowColor = `hsla(${p.hue}, 100%, 60%, ${(alpha * 0.65).toFixed(2)})`;
+        ctx.shadowBlur = 8;
+        ctx.fillText(p.text, sx, sy);
+      }
+
+      ctx.shadowBlur = 0;
+      requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+  </script>
 </body>
 </html>
