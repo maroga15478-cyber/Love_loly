@@ -3,39 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>diamondart.dev — Love Heart</title>
+  <title>lolty — بحبك</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 100%;
       height: 100%;
-      background: #07090f;
+      background: #06080d;
       overflow: hidden;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
       color: #fff;
       touch-action: manipulation;
     }
 
-    /* خلفية الكود الباهتة مثل الفيديو */
-    .code-bg {
+    /* طبقة الكود المتحركة في الخلفية */
+    .code-layer {
       position: fixed;
       inset: 0;
-      padding: 18px 14px;
-      font-size: 11px;
-      line-height: 1.55;
-      color: rgba(148, 175, 210, 0.14);
-      white-space: pre;
-      pointer-events: none;
-      user-select: none;
+      overflow: hidden;
       z-index: 0;
-    }
-    .code-header {
-      color: rgba(255, 255, 255, 0.28);
-      font-size: 12px;
-      margin-bottom: 10px;
+      pointer-events: none;
+      opacity: 0.22;
+      mask-image: radial-gradient(circle at 50% 46%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,1) 75%);
+      -webkit-mask-image: radial-gradient(circle at 50% 46%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,1) 75%);
     }
 
-    /* Canvas القلب المتحرك */
+    .code-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      padding: 16px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #8fb4e8;
+      white-space: pre;
+      animation: codeScroll 26s linear infinite;
+    }
+
+    .code-title {
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    @keyframes codeScroll {
+      0%   { transform: translateY(0%); }
+      100% { transform: translateY(-50%); }
+    }
+
     canvas {
       position: relative;
       z-index: 1;
@@ -44,33 +60,62 @@
       height: 100vh;
     }
 
-    /* لمسة خفيفة في الأسفل */
+    /* الاسم في قلب القلب المفرغ */
+    .center-label {
+      position: fixed;
+      left: 50%;
+      top: 45%;
+      transform: translate(-50%, -50%) scale(0.85);
+      z-index: 2;
+      pointer-events: none;
+      text-align: center;
+      font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+      font-size: clamp(32px, 8vw, 56px);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #fff6fa;
+      text-shadow:
+        0 0 14px rgba(255, 95, 162, 0.95),
+        0 0 34px rgba(255, 45, 125, 0.65),
+        0 0 60px rgba(190, 25, 95, 0.4);
+      opacity: 0;
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .center-label.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
     .hint {
       position: fixed;
-      bottom: 18px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 2;
+      z-index: 3;
       font-size: 12px;
-      color: rgba(255, 255, 255, 0.45);
-      background: rgba(15, 20, 32, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 6px 12px;
+      color: rgba(255, 255, 255, 0.55);
+      background: rgba(12, 16, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
       border-radius: 999px;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
       pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <div class="code-bg" id="codeBg"></div>
-  <canvas id="heartCanvas"></canvas>
-  <div class="hint">المس الشاشة لتغيير سرعة النبض</div>
+  <div class="code-layer">
+    <div class="code-track" id="codeTrack"></div>
+  </div>
+
+  <canvas id="scene"></canvas>
+  <div class="center-label" id="centerLabel">lolty</div>
+  <div class="hint">المس الشاشة لإعادة تجميع القلب</div>
 
   <script>
-    // 1) نص الكود الخلفي (تقدر تغيره لأي كود تحبه)
-    const codeSnippet = `diamondart.dev
-
+    // 1) تكرار الكود الخلفي ليسمح بحركة دائرية مستمرة بدون فراغ
+    const baseCode = `diamondart.dev
   158   x = np.real(np.fft.ifft(np.fft.fft(x) * blur))
   159   y = np.real(np.fft.ifft(np.fft.fft(y) * blur))
   160   scale = 1.0 / np.abs(x).max()
@@ -87,21 +132,17 @@
   292       return self.scatter[:, k] * grow
 
   324   def points(self, seconds: float):
-        return np.stack([x, y, z], axis=1)`;
-    document.getElementById("codeBg").textContent = codeSnippet;
+        return np.stack([x, y, z], axis=1)
+`;
+    const codeTrack = document.getElementById("codeTrack");
+    codeTrack.innerHTML = `<div class="code-title">diamondart.dev</div>` + (baseCode + "\n").repeat(4);
 
-    // 2) الكلمات داخل القلب
-    const phrases = [
-      "أحبك", "I love you", "Te amo", "Je t'aime", "Ich liebe dich",
-      "Ti amo", "사랑해요", "愛してる", "Я тебя люблю", "Eu te amo",
-      "Seni seviyorum", "Jag älskar dig", "Nakupenda", "Te iubesc",
-      "Kocham cię", "Szeretlek", "أحبكِ", "Σ' αγαπώ"
-    ];
-
-    const canvas = document.getElementById("heartCanvas");
+    // 2) إعداد الكانفاس
+    const canvas = document.getElementById("scene");
     const ctx = canvas.getContext("2d");
+    const centerLabel = document.getElementById("centerLabel");
 
-    let w, h, dpr;
+    let w = 0, h = 0, dpr = 1;
     function resize() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = canvas.clientWidth;
@@ -113,8 +154,8 @@
     window.addEventListener("resize", resize);
     resize();
 
-    // معادلة القلب البارامترية
-    function heartPoint(t) {
+    // معادلة القلب
+    function heartFormula(t) {
       const x = 16 * Math.pow(Math.sin(t), 3);
       const y = -(
         13 * Math.cos(t) -
@@ -125,94 +166,113 @@
       return { x, y };
     }
 
-    // توليد نقاط موزعة داخل القلب مع عمق ثلاثي الأبعاد وهمي
-    const particles = [];
-    const COUNT = 210;
+    // بناء كلمات "بحبك" على إطار مفرغ (بدون حشو في الوسط)
+    const WORD_COUNT = 165;
+    const words = [];
 
-    for (let i = 0; i < COUNT; i++) {
-      const t = Math.random() * Math.PI * 2;
-      const edge = heartPoint(t);
-      // توزيع يركز شوية على الحواف والداخل
-      const r = Math.pow(Math.random(), 0.55);
-      const bx = edge.x * r;
-      const by = edge.y * r;
-      const depth = (Math.random() - 0.5) * 2; // -1 إلى 1
+    function buildWords() {
+      words.length = 0;
+      for (let i = 0; i < WORD_COUNT; i++) {
+        const t = (i / WORD_COUNT) * Math.PI * 2;
+        const p = heartFormula(t);
 
-      particles.push({
-        bx,
-        by,
-        depth,
-        phase: Math.random() * Math.PI * 2,
-        speed: 0.8 + Math.random() * 1.4,
-        text: phrases[i % phrases.length],
-        baseSize: 10 + Math.random() * 7,
-        hue: 335 + Math.random() * 25 // درجات الوردي والأحمر
-      });
+        // سماكة الإطار فقط (من 0.82 إلى 1.04) ليبقى الوسط فاضي لـ lolty
+        const band = 0.84 + Math.random() * 0.2;
+        const tx = p.x * band;
+        const ty = p.y * band;
+
+        // مواقع بداية متفككة ومبعثرة حول الشاشة
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 0.55 + Math.random() * 0.85;
+        const sx = Math.cos(angle) * dist;
+        const sy = Math.sin(angle) * dist;
+
+        words.push({
+          text: "بحبك",
+          tx,
+          ty,
+          sx,
+          sy,
+          delay: Math.random() * 0.32,
+          size: 11 + (i % 3) * 2.2,
+          hue: 338 + Math.random() * 20,
+          jitterPhase: Math.random() * Math.PI * 2
+        });
+      }
+    }
+    buildWords();
+
+    function easeOutCubic(x) {
+      return 1 - Math.pow(1 - x, 3);
     }
 
-    let pulseSpeed = 1;
-    window.addEventListener("pointerdown", () => {
-      pulseSpeed = pulseSpeed === 1 ? 2.1 : pulseSpeed === 2.1 ? 0.6 : 1;
-    });
+    let animStart = performance.now();
+    const ASSEMBLE_DURATION = 2600; // مدة التجميع بالمللي ثانية
 
-    let start = performance.now();
-    function render(now) {
-      const t = ((now - start) / 1000) * pulseSpeed;
+    function restartAnimation() {
+      animStart = performance.now();
+      centerLabel.classList.remove("show");
+    }
+
+    window.addEventListener("pointerdown", restartAnimation);
+
+    function draw(now) {
+      const elapsed = now - animStart;
       ctx.clearRect(0, 0, w, h);
 
-      // توهج خلفي للقلب
       const cx = w * 0.5;
-      const cy = h * 0.43;
-      const beat = 1 + 0.06 * Math.sin(t * 2.8) + 0.025 * Math.sin(t * 5.6);
-      const scale = Math.min(w, h) * 0.026 * beat;
+      const cy = h * 0.45;
+      const baseScale = Math.min(w * 0.0255, h * 0.0175);
 
-      const glow = ctx.createRadialGradient(cx, cy, scale * 2, cx, cy, scale * 18);
-      glow.addColorStop(0, "rgba(255, 90, 150, 0.22)");
-      glow.addColorStop(0.6, "rgba(210, 50, 120, 0.07)");
+      // نبض خفيف بعد اكتمال التجميع
+      const settled = elapsed > ASSEMBLE_DURATION + 350;
+      const pulse = settled
+        ? 1 + 0.035 * Math.sin(now * 0.0042) + 0.015 * Math.sin(now * 0.0084)
+        : 1;
+
+      if (elapsed > ASSEMBLE_DURATION * 0.72) {
+        centerLabel.classList.add("show");
+      }
+
+      // توهج ناعم على حواف القلب فقط
+      const glow = ctx.createRadialGradient(cx, cy, baseScale * 4, cx, cy, baseScale * 20);
+      glow.addColorStop(0, "rgba(255, 70, 140, 0.04)");
+      glow.addColorStop(0.65, "rgba(255, 65, 140, 0.16)");
       glow.addColorStop(1, "rgba(0, 0, 0, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, w, h);
 
-      // ترتيب حسب العمق لرسم ثلاثي الأبعاد أنعم
-      const yaw = Math.sin(t * 0.7) * 0.35;
-      const cosY = Math.cos(yaw);
-      const sinY = Math.sin(yaw);
-
-      const projected = particles.map(p => {
-        const px = p.bx * scale;
-        const py = p.by * scale;
-        const pz = p.depth * scale * 4;
-
-        // دوران خفيف حول المحور الرأسي
-        const rx = px * cosY - pz * sinY;
-        const rz = px * sinY + pz * cosY;
-
-        const perspective = 420 / (420 + rz);
-        const sx = cx + rx * perspective + Math.cos(t * p.speed + p.phase) * 2.2;
-        const sy = cy + py * perspective + Math.sin(t * p.speed + p.phase) * 2.2;
-        const alpha = Math.max(0.2, Math.min(1, (perspective - 0.55) * 1.35));
-
-        return { p, sx, sy, rz, perspective, alpha };
-      }).sort((a, b) => a.rz - b.rz);
-
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 
-      for (const item of projected) {
-        const { p, sx, sy, perspective, alpha } = item;
-        const fontSize = Math.max(8, p.baseSize * perspective * (0.92 + 0.08 * Math.sin(t * 3 + p.phase)));
-        ctx.font = `600 ${fontSize.toFixed(1)}px system-ui, -apple-system, sans-serif`;
-        ctx.fillStyle = `hsla(${p.hue}, 95%, 76%, ${alpha.toFixed(2)})`;
-        ctx.shadowColor = `hsla(${p.hue}, 100%, 60%, ${(alpha * 0.65).toFixed(2)})`;
-        ctx.shadowBlur = 8;
-        ctx.fillText(p.text, sx, sy);
+      for (let i = 0; i < words.length; i++) {
+        const item = words[i];
+        const localT = Math.max(0, Math.min(1, (elapsed - item.delay * 1000) / (ASSEMBLE_DURATION * 0.72)));
+        const k = easeOutCubic(localT);
+
+        const targetX = cx + item.tx * baseScale * pulse;
+        const targetY = cy + item.ty * baseScale * pulse;
+
+        const startX = cx + item.sx * w * 0.65;
+        const startY = cy + item.sy * h * 0.55;
+
+        const driftAmp = settled ? 2.2 : (1 - k) * 18;
+        const x = startX + (targetX - startX) * k + Math.cos(now * 0.0025 + item.jitterPhase) * driftAmp;
+        const y = startY + (targetY - startY) * k + Math.sin(now * 0.0025 + item.jitterPhase) * driftAmp;
+
+        const alpha = 0.25 + k * 0.75;
+        ctx.font = `700 ${item.size}px "Cairo", "Tajawal", sans-serif`;
+        ctx.fillStyle = `hsla(${item.hue}, 96%, 76%, ${alpha.toFixed(2)})`;
+        ctx.shadowColor = `hsla(${item.hue}, 100%, 62%, ${(alpha * 0.75).toFixed(2)})`;
+        ctx.shadowBlur = 10;
+        ctx.fillText(item.text, x, y);
       }
 
       ctx.shadowBlur = 0;
-      requestAnimationFrame(render);
+      requestAnimationFrame(draw);
     }
 
-    requestAnimationFrame(render);
+    requestAnimationFrame(draw);
   </script>
 </body>
 </html>
